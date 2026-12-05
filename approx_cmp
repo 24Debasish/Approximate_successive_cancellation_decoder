@@ -1,0 +1,13 @@
+`timescale 1ns / 1ps
+module approx_cmp #(
+    parameter W = 5,      
+    parameter K = 3       
+)(
+    input  wire [W-1:0] A,
+    input  wire [W-1:0] B,
+    output wire  A_lt_B 
+);
+    wire [K-1:0] msb_A = A[W-1 : W-K];
+    wire [K-1:0] msb_B = B[W-1 : W-K];
+    assign A_lt_B = (msb_A < msb_B) ? 1'b1 : 1'b0;
+endmodule
